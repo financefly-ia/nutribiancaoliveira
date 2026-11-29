@@ -64,6 +64,51 @@ export function Hero() {
 
 const PALAVRAS = ['Ciência', 'Individualidade', 'Estratégia', 'Autonomia', 'Resultados construídos']
 
+/**
+ * Fundo animado da faixa (padrão de apoio da identidade), em três camadas:
+ * névoa (manchas claras bem desfocadas indo e voltando), fumaça (traço grosso borrado que "respira")
+ * e linhas finas deslizando em sentidos opostos.
+ * Cada curva começa e termina na mesma altura e inclinação (x=0 e x=1200), então duas cópias lado a lado
+ * + translateX(-1200) formam um laço contínuo, sem emenda.
+ */
+function FundoFaixa() {
+  return (
+    <svg className="valores-fundo" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <filter id="vf-fumaca" x="-10%" y="-100%" width="120%" height="300%">
+          <feGaussianBlur stdDeviation="6" />
+        </filter>
+        <filter id="vf-nevoa" x="-50%" y="-200%" width="200%" height="500%">
+          <feGaussianBlur stdDeviation="18" />
+        </filter>
+        <path id="vf-a" d="M0 80 C100 50 250 40 400 70 C550 100 650 115 800 85 C950 55 1100 110 1200 80" />
+        <path id="vf-b" d="M0 30 C120 60 260 70 420 40 C580 10 700 0 840 30 C980 60 1080 0 1200 30" />
+        <path id="vf-c" d="M0 100 C100 70 300 90 450 60 C600 30 750 40 900 70 C1050 100 1100 130 1200 100" />
+      </defs>
+      <g className="vf-nevoa" filter="url(#vf-nevoa)">
+        <ellipse cx="260" cy="58" rx="170" ry="24" />
+        <ellipse cx="880" cy="72" rx="210" ry="28" />
+      </g>
+      <g className="vf-fumaca" filter="url(#vf-fumaca)">
+        <g className="vf-anda lento">
+          <use href="#vf-c" />
+          <use href="#vf-c" x="1200" />
+        </g>
+      </g>
+      <g className="vf-linhas">
+        <g className="vf-anda">
+          <use href="#vf-a" />
+          <use href="#vf-a" x="1200" />
+        </g>
+        <g className="vf-anda reverso">
+          <use href="#vf-b" />
+          <use href="#vf-b" x="1200" />
+        </g>
+      </g>
+    </svg>
+  )
+}
+
 /** Uma volta da faixa: as palavras duas vezes, para cobrir até telas bem largas sem buraco. */
 const VOLTA = [...PALAVRAS, ...PALAVRAS]
 
@@ -74,10 +119,7 @@ const VOLTA = [...PALAVRAS, ...PALAVRAS]
 export function Marquee() {
   return (
     <div className="valores">
-      <svg className="valores-padrao" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#F6D2BB" strokeWidth="1" aria-hidden="true">
-        <path d="M-40 100 C 120 40, 260 120, 420 60 S 700 -10, 880 50 S 1120 110, 1260 30" />
-        <path d="M-40 30 C 160 80, 320 0, 520 40 S 860 120, 1040 70 S 1200 20, 1260 60" />
-      </svg>
+      <FundoFaixa />
       <div className="valores-janela">
       <div className="valores-trilho">
         {[0, 1].map((copia) => (

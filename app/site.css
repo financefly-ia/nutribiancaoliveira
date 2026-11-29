@@ -66,7 +66,20 @@
   .valores{position:relative;background:var(--terracota);overflow:hidden}
   /* esfuma só as palavras nas pontas; a faixa terracota fica inteira */
   .valores-janela{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-  .valores-padrao{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
+  /* fundo animado: névoa + fumaça + linhas finas */
+  .valores-fundo{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+  .vf-nevoa ellipse{fill:#F6D2BB;opacity:.17}
+  .vf-nevoa{animation:vf-nevoa 22s ease-in-out infinite alternate}
+  .vf-fumaca use{fill:none;stroke:#F6D2BB;stroke-width:9;stroke-linecap:round;opacity:.22}
+  .vf-fumaca{animation:vf-respira 9s ease-in-out infinite}
+  .vf-linhas use{fill:none;stroke:#F6D2BB;stroke-width:1;opacity:.42}
+  .vf-anda{animation:vf-anda 90s linear infinite;will-change:transform}
+  .vf-anda.lento{animation-duration:130s}
+  .vf-anda.reverso{animation:vf-volta 110s linear infinite}
+  @keyframes vf-anda{to{transform:translateX(-1200px)}}
+  @keyframes vf-volta{from{transform:translateX(-1200px)}to{transform:translateX(0)}}
+  @keyframes vf-nevoa{from{transform:translateX(-140px)}to{transform:translateX(180px)}}
+  @keyframes vf-respira{0%,100%{opacity:.55}50%{opacity:1}}
   .valores-trilho{position:relative;display:flex;width:max-content;animation:valores-anda 60s linear infinite}
   .valores:hover .valores-trilho{animation-play-state:paused}
   .valores ul{list-style:none;display:flex;align-items:center;padding:26px 0;margin:0}
@@ -217,7 +230,8 @@
     html{scroll-behavior:auto}
     .seal,.descer-circ svg{animation:none}
     /* sem movimento: uma volta só, centralizada e quebrando linha */
-    .valores-trilho{animation:none;width:auto;justify-content:center}
+    .valores-trilho,.vf-nevoa,.vf-fumaca,.vf-anda{animation:none}
+    .valores-trilho{width:auto;justify-content:center}
     .valores-trilho ul{flex-wrap:wrap;justify-content:center}
     .valores-trilho ul[aria-hidden],.valores li[aria-hidden]{display:none}
     .reveal{opacity:1;transform:none;transition:none}
