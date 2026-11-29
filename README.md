@@ -12,7 +12,7 @@ Site da Bianca com lista de espera e um mini-CRM privado (`/painel`).
   - **Financeiro:** recebido no mês (regime de caixa), a receber, atrasos, planos fechados e últimos 6 meses.
   - **Ajustes:** mensagens (`{nome}`, `{nome_completo}`, `{objetivo}`, `{data}`, `{hora}`, `{formato}`, `{valor}`, `{vencimento}`), planos e valores, modelos de checklist.
   - O prazo do plano conta a partir da **primeira consulta realizada** (manual "Consultório 2027").
-- Design e plano: [`docs/superpowers/`](docs/superpowers/).
+- Design e plano: [`docs/superpowers/`](docs/superpowers/). **Contexto para as próximas etapas: [`docs/CONTEXTO.md`](docs/CONTEXTO.md).**
 
 ## Rodar localmente
 

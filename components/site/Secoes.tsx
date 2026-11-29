@@ -195,7 +195,7 @@ export function Sobre() {
 }
 
 const ETAPAS_METODO = [
-  ['01', 'Avaliação completa', 'Exames, hábitos, preferências, rotina e histórico — tudo começa por entender você.'],
+  ['01', 'Avaliação completa', 'Exames, hábitos, preferências, rotina e histórico. Tudo começa por entender você.'],
   ['02', 'Definição de objetivos', 'Clareza sobre onde você quer chegar e o que precisa ser trabalhado.'],
   ['03', 'Estratégia individualizada', 'Um plano construído para a sua vida real, não para uma rotina idealizada.'],
   ['04', 'Acompanhamento e ajustes', 'Evolução ao longo do tempo, com ajustes e autonomia para manter seus resultados.'],
