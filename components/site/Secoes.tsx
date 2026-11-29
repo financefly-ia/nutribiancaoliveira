@@ -64,7 +64,13 @@ export function Hero() {
 
 const PALAVRAS = ['Ciência', 'Individualidade', 'Estratégia', 'Autonomia', 'Resultados construídos']
 
-/** Faixa de valores: estática, no padrão de apoio da identidade (terracota com traços de folha). */
+/** Uma volta da faixa: as palavras duas vezes, para cobrir até telas bem largas sem buraco. */
+const VOLTA = [...PALAVRAS, ...PALAVRAS]
+
+/**
+ * Faixa de valores no padrão de apoio da identidade (terracota com traços de folha), rolando devagar.
+ * Duas voltas iguais lado a lado + translateX(-50%) = movimento contínuo, sem emenda aparente.
+ */
 export function Marquee() {
   return (
     <div className="valores">
@@ -72,14 +78,20 @@ export function Marquee() {
         <path d="M-40 100 C 120 40, 260 120, 420 60 S 700 -10, 880 50 S 1120 110, 1260 30" />
         <path d="M-40 30 C 160 80, 320 0, 520 40 S 860 120, 1040 70 S 1200 20, 1260 60" />
       </svg>
-      <ul className="wrap">
-        {PALAVRAS.map((p) => (
-          <li key={p}>
-            <svg className="valores-sep" aria-hidden="true"><use href="#folha" /></svg>
-            {p}
-          </li>
+      <div className="valores-janela">
+      <div className="valores-trilho">
+        {[0, 1].map((copia) => (
+          <ul key={copia} aria-hidden={copia === 1 ? true : undefined} aria-label={copia === 0 ? 'Valores' : undefined}>
+            {VOLTA.map((p, i) => (
+              <li key={i} aria-hidden={copia === 0 && i >= PALAVRAS.length ? true : undefined}>
+                <svg className="valores-sep" aria-hidden="true"><use href="#folha" /></svg>
+                {p}
+              </li>
+            ))}
+          </ul>
         ))}
-      </ul>
+      </div>
+      </div>
     </div>
   )
 }
